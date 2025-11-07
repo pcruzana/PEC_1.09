@@ -1,0 +1,85 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  LoadingScrn:
+    Properties:
+      OnVisible: "=Set(StartLoadTimer, false); Set(\r\n    VarProfile,\r\n    Office365Users.MyProfileV2()\r\n);\r\nSet(UserDetailsVar, {UserEmail: VarProfile.mail, UserFirstName:VarProfile.givenName, UserLastName:VarProfile.surname, UserDisplayName: $\"{VarProfile.displayName}\", UserID: VarProfile.id});\r\nSet(UserHasPhoto,\r\nWith(\r\n    {\r\n        UserPhotoMetadata: Office365Users.UserPhotoMetadata(UserDetailsVar.UserEmail)\r\n    },\r\n    // Check if the user photo metadata is not blank or error\r\n    If(\r\n        !IsBlankOrError(UserPhotoMetadata.HasPhoto),\r\n        // Return the HasPhoto property\r\n        UserPhotoMetadata.HasPhoto\r\n    )\r\n));\r\nConcurrent(\r\nIf(UserHasPhoto, Set(UserPhoto, Office365Users.UserPhotoV2(VarProfile.mail))),\r\nSet(CurrentViewMode, \"Board\"),\r\nClearCollect(coll2030RoadmapItems, Sort(Distinct(PROJECT_EVALUATION_ROADMAP_ITEMS, ROADMAP_ITEM_TITLE), Value, SortOrder.Ascending)),\r\nSet(SelectedBusinessGroup, \"Business Optimization\"),\r\n Set(DelayNoResultsTimer2, true));\r\n/*\r\nSet(\r\n    UserAccessProfile,\r\n    LookUp(\r\n        DISPATCH_COMMUNICATION_USER_ACCESS,\r\n        UserEmail = VarProfile.mail\r\n    )\r\n);\r\nIf(\r\n    !IsBlank(UserAccessProfile),\r\n  \r\n        Set(\r\n            Var_Admin,\r\n            UserAccessProfile.Role = \"Admin\"\r\n); Patch(DISPATCH_COMMUNICATION_USER_ACCESS, UserAccessProfile, {LastLaunched:Now(), LaunchCount:UserAccessProfile.LaunchCount + 1}), Set(UserAccessProfile, Patch(DISPATCH_COMMUNICATION_USER_ACCESS, Defaults(DISPATCH_COMMUNICATION_USER_ACCESS), { UserEmail: VarProfile.mail, UserName: $\"{VarProfile.givenName} {VarProfile.surname}\", LastLaunched: Now(), LaunchCount: 1, Role:\"User\"})\r\n)); */\r\nSet(StartLoadTimer, true)"
+    Children:
+      - Timer2:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =false
+            AutoStart: =StartLoadTimer
+            Duration: =2000
+            Font: =StandardFont
+            OnTimerEnd: =
+            OnTimerStart: =Select(HomeLinkButton)
+            Reset: =!StartLoadTimer
+            Start: =StartLoadTimer
+            X: =40
+            Y: =40
+      - HomeLinkButton:
+          Control: Button@0.0.45
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            Font: =StandardFont
+            OnSelect: =Navigate(HomeScrn)
+            Text: =""
+            Width: =34.23
+            X: =42
+            Y: =120
+      - HtmlText6_1:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            DisabledBorderColor: =RGBA(56, 56, 56, 1)
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height +2
+            HtmlText: |+
+              ="<div style=""background: rgb(255,255,255);
+              background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(235,235,235,1) 100%); width:100%;height:" & HtmlText6_1.Height - 1 & "px;""></div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            Size: =3.53
+            Width: =Parent.Width
+            X: =0.00
+      - LoadingAnimation_cmp_4:
+          Control: CanvasComponent
+          ComponentName: LoadingAnimation_cmp_2
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            X: =0.00
+      - Image4:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: |+
+              =80
+            Image: =WM_LOGO
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) /2 - 100
+      - AssessorNameTableLbl_54:
+          Control: Label@2.5.1
+          Properties:
+            AutoHeight: =true
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0.6)
+            Font: =StandardFont
+            Height: =57
+            PaddingRight: =1.78
+            PaddingTop: =1.78
+            Size: =12
+            Text: =version
+            Width: =87.71
+            X: =7.13
+            Y: =App.Height - Self.Height

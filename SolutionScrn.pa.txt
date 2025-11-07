@@ -1,0 +1,1852 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  SolutionScrn:
+    Properties:
+      Fill: =RGBA(245,245,245, 1)
+      Height: =App.Height
+      OnHidden: =Set(DelayNoResultsTimer2, true)
+      OnVisible: |+
+        = Set(DelayNoResultsTimer2, true);
+      Width: =App.Width
+    Children:
+      - timer_delay_no_results_search:
+          Control: Timer@2.1.0
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(0, 0, 0, 0)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            DisplayMode: =DisplayMode.View
+            Duration: =2000
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: =
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Reset: =!DelayNoResultsTimer2
+            Start: = DelayNoResultsTimer2
+            X: =(Parent.Width - Self.Width) /2
+            Y: =(Parent.Height - Self.Height ) / 2
+      - html_auto_width_business_group_hdr:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            AutoHeight: =true
+            Color: =RGBA(0, 0, 0, 0)
+            Font: =StandardFont
+            Height: =0
+            HtmlText: |-
+              ="<div style='writing-mode: vertical-rl; transform: rotate(180deg);'>" & lbl_selected_business_problems_3.Text & "</div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =30
+            Size: =lbl_selected_business_problems_3.Size - 4
+            Width: =64
+      - Rectangle5:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - Rectangle5_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(39, 84, 0, 0.8)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - HtmlText1:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            DisabledBorderColor: =RGBA(56, 56, 56, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height  + 3
+            HtmlText: |-
+              ="<div style='background: linear-gradient(to bottom, #6B7A7E 10%, #8A979A 40%, #A0B0B4 70%, #C0D0D4 100%); height: " & Self.Height-1 & "px; width: 100%;'></div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            Size: =3.53
+            Width: =Parent.Width
+            X: =0.00
+      - Image2:
+          Control: Image@2.2.3
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Height: =Parent.Height
+            Image: ='richard-horvath-_nWaeTF6qo0-unsplash'
+            ImagePosition: =ImagePosition.Fill
+            Transparency: =0.95
+            Width: =Parent.Width
+      - Image6:
+          Control: Image@2.2.3
+          Properties:
+            Height: =Parent.Height
+            Image: ='webb-dark'
+            ImagePosition: =ImagePosition.Tile
+            Transparency: =0.7
+            Width: =Parent.Width
+      - Rectangle5_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(245, 245, 245, 0.8)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - Container5:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            X: =0.00
+          Children:
+            - ScreenContainer1:
+                Control: GroupContainer@1.3.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(245, 245, 245, 0)
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: |-
+                    =If(App.Width > 760, LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                    //LayoutJustifyContent.Start
+                  LayoutMinWidth: =Parent.Width - 100
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                  X: =0.00
+                Children:
+                  - Comp_Nav_Bar_1:
+                      Control: CanvasComponent
+                      ComponentName: Comp_Nav_Bar
+                      Properties:
+                        Height: =App.Height
+                        Width: =145
+                  - MainContainer1_1:
+                      Control: GroupContainer@1.3.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: '=Parent.Height '
+                        LayoutDirection: =If(App.Width > 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                        LayoutGap: =Min(Self.Width * 0.008, 20)
+                        LayoutMinHeight: =
+                        LayoutWrap: =true
+                        PaddingTop: =0.00
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.Width - Self.X
+                        X: =0.00
+                      Children:
+                        - Container3:
+                            Control: GroupContainer@1.3.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =Parent.Height
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                              LayoutMinWidth: =0
+                              PaddingRight: =0.00
+                              PaddingTop: =0.00
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: '=Parent.Width '
+                              X: =0.00
+                            Children:
+                              - Container1_7:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =50
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - Container44_4:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lbl_selected_business_problems_3:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Start
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                Font: =StandardFont
+                                                FontColor: =RGBA(39, 80, 87, 1)
+                                                Height: =40
+                                                PaddingLeft: =20
+                                                PaddingRight: =0
+                                                Size: =22
+                                                Text: |-
+                                                  =//$"{SelectedBusinessGroup} Solution Board"
+                                                  "Business Solution Board"
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Weight: ='TextCanvas.Weight'.Bold
+                                                Width: =html_auto_width_business_group_hdr.Height
+                                                Wrap: =false
+                                          - Container65_6:
+                                              Control: GroupContainer@1.3.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Fill: =RGBA(141, 164, 184, 0)
+                                                FillPortions: =0
+                                                Height: =35
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Visible: =false
+                                                Width: =100
+                                              Children:
+                                                - Rectangle1_3:
+                                                    Control: Rectangle@2.3.0
+                                                    Properties:
+                                                      DisplayMode: =DisplayMode.View
+                                                      Fill: =RGBA(141, 164, 184, 1)
+                                                      Height: =Parent.Height
+                                                      Width: =Parent.Width
+                                                - btn_new_request_6:
+                                                    Control: Button@0.0.45
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Appearance: ='ButtonCanvas.Appearance'.Outline
+                                                      BorderColor: =RGBA(95, 116, 120, 1)
+                                                      BorderRadius: =0
+                                                      BorderRadiusBottomLeft: =8
+                                                      BorderRadiusBottomRight: =8
+                                                      BorderRadiusTopLeft: =8
+                                                      BorderRadiusTopRight: =8
+                                                      BorderStyle: =BorderStyle.None
+                                                      BorderThickness: =1
+                                                      Font: =StandardFont
+                                                      FontColor: =RGBA(255, 255, 255, 1)
+                                                      Height: =Parent.Height
+                                                      Icon: ="Filter"
+                                                      IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                                                      OnSelect: =
+                                                      PaddingLeft: =8
+                                                      Text: ="Filter"
+                                                      VerticalAlign: =VerticalAlign.Middle
+                                                      Width: =Parent.Width
+                                                - Button1_8:
+                                                    Control: Classic/Button@2.2.0
+                                                    Properties:
+                                                      BorderStyle: =BorderStyle.None
+                                                      Color: =
+                                                      Fill: =RGBA(176, 176, 176, 0)
+                                                      Font: =StandardFont
+                                                      Height: =Parent.Height
+                                                      HoverFill: =RGBA(0, 0, 0, 0.05)
+                                                      OnSelect: =Notify("Filter function is under development", NotificationType.Information, 3000)
+                                                      PressedFill: =Self.HoverFill
+                                                      RadiusBottomLeft: =0
+                                                      RadiusBottomRight: =0
+                                                      RadiusTopLeft: =0
+                                                      RadiusTopRight: =0
+                                                      Text: =
+                                                      Width: =Parent.Width
+                                          - Container4_5:
+                                              Control: GroupContainer@1.3.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                Height: =35
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Width: =Min(350, Parent.Width - 300)
+                                              Children:
+                                                - inpt_intake_search_2:
+                                                    Control: TextInput@0.0.54
+                                                    Properties:
+                                                      Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+                                                      BorderRadius: =0
+                                                      Font: =StandardFont
+                                                      FontSize: =14
+                                                      Height: =Parent.Height
+                                                      PaddingLeft: =28
+                                                      PaddingRight: =30
+                                                      Placeholder: ="Search by problem name"
+                                                      TriggerOutput: ='TextInputCanvas.TriggerOutput'.Delayed
+                                                      Type: ='TextInputCanvas.Type'.Text
+                                                      Value: =
+                                                      Width: =Parent.Width
+                                                - btn_clear_intake_search_2:
+                                                    Control: Button@0.0.45
+                                                    Properties:
+                                                      Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                      Font: =StandardFont
+                                                      Height: =Parent.Height
+                                                      Icon: ="Dismiss"
+                                                      OnSelect: =Reset(inpt_intake_search_2)
+                                                      Text: =
+                                                      Visible: =Len(inpt_intake_search_2.Value) > 0
+                                                      Width: =40
+                                                      X: =Parent.Width - Self.Width
+                                                - btn_search_icon_1:
+                                                    Control: Button@0.0.45
+                                                    Properties:
+                                                      Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                      Font: =StandardFont
+                                                      Height: =Parent.Height
+                                                      Icon: ="Search"
+                                                      OnSelect: =SetFocus(inpt_intake_search_2)
+                                                      Text: =
+                                                      Width: =30
+                                          - Container65_7:
+                                              Control: GroupContainer@1.3.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Fill: =RGBA(255, 255, 255, 1)
+                                                FillPortions: =0
+                                                Height: =35
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Width: =145
+                                              Children:
+                                                - btn_new_request_7:
+                                                    Control: Button@0.0.45
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Appearance: ='ButtonCanvas.Appearance'.Primary
+                                                      BasePaletteColor: =RGBA(133, 195, 242, 0.5)
+                                                      BorderColor: =RGBA(95, 116, 120, 1)
+                                                      BorderRadius: =0
+                                                      BorderRadiusBottomLeft: =8
+                                                      BorderRadiusBottomRight: =8
+                                                      BorderRadiusTopLeft: =8
+                                                      BorderRadiusTopRight: =8
+                                                      BorderStyle: =BorderStyle.None
+                                                      BorderThickness: =1
+                                                      Font: =StandardFont
+                                                      Height: '=Parent.Height '
+                                                      Icon: ="Add"
+                                                      IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                                                      OnSelect: =Set(EditProblemForm, true); Set(CurrentSelectedProblem, Blank()); Set(ShowProblemDetails, true); Set(NewSolution, false); Navigate(ProblemsSolutionDetailsScrn, ScreenTransition.None)
+                                                      PaddingLeft: =8
+                                                      Text: ="New Problem"
+                                                      VerticalAlign: =VerticalAlign.Middle
+                                                      Width: =Parent.Width
+                              - Rectangle5_13:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(93, 125, 135, 0.44)
+                                    Height: =1
+                                    Width: =Parent.Width
+                              - Rectangle17:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Height: =10
+                              - Container33:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height - Self.Y
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - Container51_5:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height - Self.Y
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =2
+                                          PaddingRight: =0.00
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                          X: =0.00
+                                          Y: =234
+                                        Children:
+                                          - Container2_12:
+                                              Control: GroupContainer@1.3.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Start
+                                                DropShadow: =DropShadow.None
+                                                Fill: =RGBA(255, 255, 255, 0)
+                                                FillPortions: =0
+                                                Height: =Parent.Height
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutMinWidth: =0
+                                                PaddingRight: =0.00
+                                                PaddingTop: =0.00
+                                                RadiusBottomLeft: =8
+                                                RadiusBottomRight: =8
+                                                RadiusTopLeft: =8
+                                                RadiusTopRight: =8
+                                                Width: =Parent.Width - 4
+                                                X: =1.78
+                                              Children:
+                                                - Container60:
+                                                    Control: GroupContainer@1.3.0
+                                                    Variant: ManualLayout
+                                                    Properties:
+                                                      AlignInContainer: =AlignInContainer.Center
+                                                      DropShadow: =DropShadow.None
+                                                      FillPortions: =0
+                                                      Height: =Parent.Height
+                                                      RadiusBottomLeft: =0
+                                                      RadiusBottomRight: =0
+                                                      RadiusTopLeft: =0
+                                                      RadiusTopRight: =0
+                                                      Width: =Parent.Width
+                                                    Children:
+                                                      - Container29:
+                                                          Control: GroupContainer@1.3.0
+                                                          Variant: ManualLayout
+                                                          Properties:
+                                                            Fill: =RGBA(255, 255, 255, 1)
+                                                            RadiusBottomLeft: =8
+                                                            RadiusBottomRight: =8
+                                                            RadiusTopLeft: =8
+                                                            RadiusTopRight: =8
+                                                            Visible: =Gallery5.AllItemsCount = 0 && (timer_delay_no_results_search.Value = 1000 || DelayNoResultsTimer2 = false)
+                                                            Width: =Min(800, Parent.Width - 50)
+                                                            X: =(Parent.Width - Self.Width) / 2
+                                                            Y: =(Parent.Height - Self.Height) /2
+                                                          Children:
+                                                            - lbl_application_title_14:
+                                                                Control: Text@0.0.51
+                                                                Properties:
+                                                                  Align: ='TextCanvas.Align'.Center
+                                                                  AutoHeight: =true
+                                                                  BorderColor: =StandardBorderColor
+                                                                  BorderRadius: =8
+                                                                  BorderStyle: =BorderStyle.None
+                                                                  BorderThickness: =1
+                                                                  Font: =StandardFont
+                                                                  Height: =100
+                                                                  PaddingBottom: =0
+                                                                  PaddingLeft: =50
+                                                                  PaddingRight: =50
+                                                                  PaddingTop: =0
+                                                                  Size: =18
+                                                                  Text: =$"There are currently no open requests in the {SelectedBusinessGroup} business group. Click the New Request button to get started."
+                                                                  VerticalAlign: =VerticalAlign.Middle
+                                                                  Weight: ='TextCanvas.Weight'.Regular
+                                                                  Width: =Parent.Width
+                                                                  X: |+
+                                                                    =0
+                                                                  Y: =(Parent.Height - Self.Height) / 2
+                                                      - Gallery5:
+                                                          Control: Gallery@2.15.0
+                                                          Variant: BrowseLayout_Flexible_SocialFeed_ver5.0
+                                                          Properties:
+                                                            BorderStyle: =BorderStyle.None
+                                                            DelayItemLoading: =false
+                                                            FocusedBorderThickness: =0
+                                                            Height: =Parent.Height
+                                                            Items: |+
+                                                              =//ForAll(Sequence(5), {ID: Value, ProblemName: "", SubmitterName: "Spenser Valerga", SubmitterEmail: "svalerga@wm.com", Status: Switch(RandBetween(1, 3), 1, "Pending", 2, "Rejected", "Approved")})
+                                                              //Filter(PROJECT_EVALUATION_PROBLEMS, BUSINESS_GROUP = SelectedBusinessGroup)
+
+
+                                                              Search(
+                                                                  Filter(
+                                                                      PROJECT_EVALUATION_PROBLEMS,
+                                                                      !(
+                                                                          PROBLEM_STATUS.Value = "Draft" //&& 'Created By'.Email <> UserDetailsVar.UserEmail
+                                                                      )
+                                                                  ),
+                                                                  inpt_intake_search_2.Value,
+                                                                  PROBLEM_NAME
+                                                              )
+                                                            TemplatePadding: =0
+                                                            TemplateSize: =287
+                                                            Width: =Parent.Width
+                                                          Children:
+                                                            - ctnr_main_page_content_2:
+                                                                Control: GroupContainer@1.3.0
+                                                                Variant: AutoLayout
+                                                                Properties:
+                                                                  BorderColor: =StandardBorderColor
+                                                                  BorderStyle: =BorderStyle.None
+                                                                  BorderThickness: =1
+                                                                  DropShadow: =DropShadow.Regular
+                                                                  Fill: =RGBA(255, 255, 255, 1)
+                                                                  Height: =If(IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID)), SpacerHeader_17.Y -1, 50)
+                                                                  LayoutAlignItems: =LayoutAlignItems.Center
+                                                                  LayoutDirection: =LayoutDirection.Vertical
+                                                                  RadiusBottomLeft: =10
+                                                                  RadiusBottomRight: =10
+                                                                  RadiusTopLeft: =10
+                                                                  RadiusTopRight: =10
+                                                                  Width: =Parent.TemplateWidth - 40
+                                                                  X: =15
+                                                                  Y: =2
+                                                                Children:
+                                                                  - Container40:
+                                                                      Control: GroupContainer@1.3.0
+                                                                      Variant: AutoLayout
+                                                                      Properties:
+                                                                        AlignInContainer: =AlignInContainer.Start
+                                                                        BorderColor: =StandardBorderColor
+                                                                        BorderStyle: =BorderStyle.None
+                                                                        BorderThickness: =1
+                                                                        DropShadow: =DropShadow.None
+                                                                        Fill: =RGBA(59, 108, 138, 0.9)
+                                                                        FillPortions: =0
+                                                                        Height: =50
+                                                                        LayoutAlignItems: =LayoutAlignItems.Center
+                                                                        LayoutDirection: =LayoutDirection.Horizontal
+                                                                        LayoutMinHeight: =0
+                                                                        PaddingRight: =10
+                                                                        RadiusBottomLeft: =0
+                                                                        RadiusBottomRight: =0
+                                                                        RadiusTopLeft: =0
+                                                                        RadiusTopRight: =0
+                                                                        Width: '=Parent.Width '
+                                                                      Children:
+                                                                        - ButtonCanvas3:
+                                                                            Control: Button@0.0.45
+                                                                            Properties:
+                                                                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                              Font: =StandardFont
+                                                                              FontColor: =RGBA(255, 255, 255, 1)
+                                                                              Icon: ="ChevronDown"
+                                                                              IconRotation: =If(!IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID)), 270, 0)
+                                                                              IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                                                                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                                                                              OnSelect: =If(!IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID)), RemoveIf(CurrentCollapsedProblems, ID = ThisItem.ID), Collect(CurrentCollapsedProblems, ThisItem))
+                                                                              PaddingLeft: =20
+                                                                              Text: =
+                                                                              Width: =35
+                                                                        - Container7:
+                                                                            Control: GroupContainer@1.3.0
+                                                                            Variant: ManualLayout
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              DropShadow: =DropShadow.None
+                                                                              Height: =Parent.Height
+                                                                              LayoutMinWidth: =150
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                            Children:
+                                                                              - html_auto_width_business_group_hdr_2:
+                                                                                  Control: HtmlViewer@2.1.0
+                                                                                  Properties:
+                                                                                    AutoHeight: =true
+                                                                                    Color: =RGBA(0, 0, 0, 0)
+                                                                                    Font: =StandardFont
+                                                                                    Height: =0
+                                                                                    HtmlText: |-
+                                                                                      ="<div style='writing-mode: vertical-rl; transform: rotate(180deg);'>" & TextCanvas2.Text & "</div>"
+                                                                                    PaddingBottom: =0
+                                                                                    PaddingLeft: =0
+                                                                                    PaddingRight: =0
+                                                                                    PaddingTop: =30
+                                                                                    Size: =TextCanvas2.Size - 2
+                                                                                    Width: =64
+                                                                                    X: =40
+                                                                              - TextCanvas2:
+                                                                                  Control: Text@0.0.51
+                                                                                  Properties:
+                                                                                    Font: =StandardFont
+                                                                                    FontColor: =RGBA(255, 255, 255, 1)
+                                                                                    Height: =Parent.Height
+                                                                                    PaddingLeft: =10
+                                                                                    Size: =16
+                                                                                    Text: =$"{ThisItem.PROBLEM_NAME}"
+                                                                                    VerticalAlign: =VerticalAlign.Middle
+                                                                                    Weight: ='TextCanvas.Weight'.Semibold
+                                                                                    Width: =Min(html_auto_width_business_group_hdr_2.Height, Container7.Width)
+                                                                                    Wrap: =false
+                                                                              - Button2:
+                                                                                  Control: Classic/Button@2.2.0
+                                                                                  Properties:
+                                                                                    BorderStyle: =BorderStyle.None
+                                                                                    DisabledFill: =RGBA(54, 176, 75, 1)
+                                                                                    Fill: =RGBA(0, 0, 0, 0)
+                                                                                    Font: =StandardFont
+                                                                                    Height: =Parent.Height
+                                                                                    HoverFill: =Self.Fill
+                                                                                    OnSelect: =Concurrent(Set(EditProblemForm, false), Set(EditSolutionForm, false), Set(CurrentSelectedProblem, ThisItem), Set(ShowProblemDetails, true), Set(CurrentSelectedSolution22, Blank()), Set(NewSolution, false)); Navigate(ProblemsSolutionDetailsScrn, ScreenTransition.None)
+                                                                                    PressedFill: =Self.Fill
+                                                                                    Size: =16
+                                                                                    Text: =
+                                                                                    Tooltip: ="Click to open problem details"
+                                                                                    Width: =TextCanvas2.Width
+                                                                        - ctnr_upvote_downvote_btn:
+                                                                            Control: GroupContainer@1.3.0
+                                                                            Variant: AutoLayout
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              DropShadow: =DropShadow.None
+                                                                              FillPortions: =0
+                                                                              Height: =Parent.Height
+                                                                              LayoutAlignItems: =LayoutAlignItems.Center
+                                                                              LayoutDirection: =LayoutDirection.Horizontal
+                                                                              LayoutJustifyContent: =LayoutJustifyContent.End
+                                                                              LayoutMinWidth: =0
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =8
+                                                                              RadiusBottomRight: =8
+                                                                              RadiusTopLeft: =8
+                                                                              RadiusTopRight: =8
+                                                                              Width: =140
+                                                                              X: '=btn_hdr_comments.X '
+                                                                            Children:
+                                                                              - Container1_2:
+                                                                                  Control: GroupContainer@1.3.0
+                                                                                  Variant: ManualLayout
+                                                                                  Properties:
+                                                                                    AlignInContainer: =AlignInContainer.Center
+                                                                                    DropShadow: =DropShadow.None
+                                                                                    FillPortions: =0
+                                                                                    Height: =40
+                                                                                    RadiusBottomLeft: =0
+                                                                                    RadiusBottomRight: =0
+                                                                                    RadiusTopLeft: =0
+                                                                                    RadiusTopRight: =0
+                                                                                    Width: =70
+                                                                                  Children:
+                                                                                    - btn_random_value_4:
+                                                                                        Control: Button@0.0.45
+                                                                                        Properties:
+                                                                                          Align: =Align.Left
+                                                                                          Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                                          FontColor: =RGBA(255, 255, 255, 1)
+                                                                                          Icon: ="Chat"
+                                                                                          Layout: ='ButtonCanvas.Layout'.TextOnly
+                                                                                          OnSelect: =Select(Button2)
+                                                                                          PaddingLeft: =35
+                                                                                          PaddingRight: =0
+                                                                                          Text: |-
+                                                                                            =//RandBetween(1, 100)
+                                                                                            CountA(Filter(PROJECT_EVAL_PROBLEM_VOTES, PROBLEM_ID = ThisItem.ID && VOTE.Value = "Upvote").ID)
+                                                                                          Width: =Parent.Width
+                                                                                          X: =(Parent.Width - Self.Width) / 2
+                                                                                          Y: =(Parent.Height - Self.Height) / 2
+                                                                                    - Image1_3:
+                                                                                        Control: Image@2.2.3
+                                                                                        Properties:
+                                                                                          Height: =20
+                                                                                          Image: |-
+                                                                                            =If(!IsBlank(LookUp(PROJECT_EVAL_PROBLEM_VOTES, PROBLEM_ID = ThisItem.ID && VOTE.Value = "Upvote" && 'Created By'.Email = UserDetailsVar.UserEmail).ID), gblAppIcons.LikeThumbLight, gblAppIcons.LikeThumbOutlineLight
+                                                                                            )
+                                                                                          Width: =20
+                                                                                          X: |+
+                                                                                            =10
+                                                                                          Y: =(Parent.Height - Self.Height)/ 2
+                                                                                    - Rectangle4:
+                                                                                        Control: Rectangle@2.3.0
+                                                                                        Properties:
+                                                                                          DisplayMode: =DisplayMode.View
+                                                                                          Fill: =RGBA(0, 0, 0, 0)
+                                                                                          Height: =Parent.Height
+                                                                                          Width: =Parent.Width
+                                                                              - Container1_3:
+                                                                                  Control: GroupContainer@1.3.0
+                                                                                  Variant: ManualLayout
+                                                                                  Properties:
+                                                                                    AlignInContainer: =AlignInContainer.Center
+                                                                                    DropShadow: =DropShadow.None
+                                                                                    FillPortions: =0
+                                                                                    Height: =40
+                                                                                    RadiusBottomLeft: =0
+                                                                                    RadiusBottomRight: =0
+                                                                                    RadiusTopLeft: =0
+                                                                                    RadiusTopRight: =0
+                                                                                    Width: =70
+                                                                                  Children:
+                                                                                    - btn_random_value_5:
+                                                                                        Control: Button@0.0.45
+                                                                                        Properties:
+                                                                                          Align: =Align.Left
+                                                                                          Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                                          FontColor: =RGBA(255, 255, 255, 1)
+                                                                                          Icon: ="Chat"
+                                                                                          Layout: ='ButtonCanvas.Layout'.TextOnly
+                                                                                          OnSelect: =Select(Button2)
+                                                                                          PaddingLeft: =35
+                                                                                          PaddingRight: =0
+                                                                                          Text: |-
+                                                                                            =//RandBetween(1, 100)
+                                                                                            CountA(Filter(PROJECT_EVAL_PROBLEM_VOTES, PROBLEM_ID = ThisItem.ID && VOTE.Value = "Downvote").ID)
+                                                                                          Width: =Parent.Width
+                                                                                          X: =(Parent.Width - Self.Width) / 2
+                                                                                          Y: =(Parent.Height - Self.Height) / 2
+                                                                                    - Image1_4:
+                                                                                        Control: Image@2.2.3
+                                                                                        Properties:
+                                                                                          Height: =20
+                                                                                          Image: |-
+                                                                                            =If(!IsBlank(LookUp(PROJECT_EVAL_PROBLEM_VOTES, PROBLEM_ID = ThisItem.ID && VOTE.Value = "Downvote" && 'Created By'.Email = UserDetailsVar.UserEmail).ID), gblAppIcons.DislikeThumbLight, gblAppIcons.DislikeThumbOutlineLight
+                                                                                            )
+                                                                                          Width: =20
+                                                                                          X: |+
+                                                                                            =10
+                                                                                          Y: =(Parent.Height - Self.Height)/ 2
+                                                                                    - Rectangle4_1:
+                                                                                        Control: Rectangle@2.3.0
+                                                                                        Properties:
+                                                                                          DisplayMode: =DisplayMode.View
+                                                                                          Fill: =RGBA(0, 0, 0, 0)
+                                                                                          Height: =Parent.Height
+                                                                                          Width: =Parent.Width
+                                                                        - Container4_28:
+                                                                            Control: GroupContainer@1.3.0
+                                                                            Variant: AutoLayout
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              DropShadow: =DropShadow.None
+                                                                              FillPortions: =0
+                                                                              Height: '=Parent.Height '
+                                                                              LayoutAlignItems: =LayoutAlignItems.Center
+                                                                              LayoutDirection: =LayoutDirection.Horizontal
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =8
+                                                                              RadiusBottomRight: =8
+                                                                              RadiusTopLeft: =8
+                                                                              RadiusTopRight: =8
+                                                                              Width: =300
+                                                                              X: =btn_hdr_upvotes.X + (( btn_hdr_upvotes.Width - Self.Width) / 2)
+                                                                              Y: =(Parent.Height - Self.Height) /2
+                                                                            Children:
+                                                                              - lbl_application_title_6:
+                                                                                  Control: Text@0.0.51
+                                                                                  Properties:
+                                                                                    Align: ='TextCanvas.Align'.Start
+                                                                                    Font: =StandardFont
+                                                                                    FontColor: =RGBA(255, 255, 255, 1)
+                                                                                    PaddingRight: =0
+                                                                                    Text: ="Submitter:"
+                                                                                    VerticalAlign: =VerticalAlign.Middle
+                                                                                    Weight: ='TextCanvas.Weight'.Semibold
+                                                                                    Width: =70
+                                                                                    Wrap: =false
+                                                                              - Container11_7:
+                                                                                  Control: GroupContainer@1.3.0
+                                                                                  Variant: ManualLayout
+                                                                                  Properties:
+                                                                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                                                                    DropShadow: =DropShadow.None
+                                                                                    FillPortions: =0
+                                                                                    Height: =30
+                                                                                    Width: =Min(Parent.Width - 20, 180)
+                                                                                  Children:
+                                                                                    - Rectangle3_7:
+                                                                                        Control: Rectangle@2.3.0
+                                                                                        Properties:
+                                                                                          Fill: =RGBA(0, 0, 0, 0)
+                                                                                          Height: =Parent.Height
+                                                                                          OnSelect: =
+                                                                                          Width: =Parent.Width
+                                                                                    - Container26_5:
+                                                                                        Control: GroupContainer@1.3.0
+                                                                                        Variant: ManualLayout
+                                                                                        Properties:
+                                                                                          DropShadow: =DropShadow.None
+                                                                                          Height: =25
+                                                                                          RadiusBottomLeft: =90
+                                                                                          RadiusBottomRight: =90
+                                                                                          RadiusTopLeft: =90
+                                                                                          RadiusTopRight: =90
+                                                                                          Width: =25
+                                                                                          X: =TextCanvas1_1.X + 9
+                                                                                          Y: =(Parent.Height - Self.Height) /2
+                                                                                        Children:
+                                                                                          - Avatar1_5:
+                                                                                              Control: Avatar@1.0.40
+                                                                                              Properties:
+                                                                                                Appearance: ='Avatar.Appearance'.Brand
+                                                                                                Badge: ='Avatar.Badge'.None
+                                                                                                BasePaletteColor: =RGBA(133, 195, 242, 0.5)
+                                                                                                Height: '=Parent.Height '
+                                                                                                Image: =
+                                                                                                Name: =ThisItem.'Created By'.DisplayName
+                                                                                                Visible: =!Image7.Visible
+                                                                                                Width: '=Parent.Width '
+                                                                                          - Image7:
+                                                                                              Control: Image@2.2.3
+                                                                                              Properties:
+                                                                                                Height: =Parent.Height
+                                                                                                Image: =If(Self.Visible, IfError(Office365Users.UserPhotoV2(ThisItem.'Created By'.Email), Blank()))
+                                                                                                ImagePosition: =ImagePosition.Fill
+                                                                                                Visible: |-
+                                                                                                  =With(
+                                                                                                      {
+                                                                                                          UserPhotoMetadata: IfError(Office365Users.UserPhotoMetadata(ThisItem.'Created By'.Email), Blank())
+                                                                                                      },
+                                                                                                      // Check if the user photo metadata is not blank or error
+                                                                                                      If(
+                                                                                                          !IsBlankOrError(UserPhotoMetadata.HasPhoto),
+                                                                                                          // Return the HasPhoto property
+                                                                                                          UserPhotoMetadata.HasPhoto
+                                                                                                      )
+                                                                                                  )
+                                                                                                Width: =Parent.Width
+                                                                                          - Button1_6:
+                                                                                              Control: Classic/Button@2.2.0
+                                                                                              Properties:
+                                                                                                BorderStyle: =BorderStyle.None
+                                                                                                DisplayMode: =DisplayMode.View
+                                                                                                Fill: =RGBA(0, 0, 0, 0)
+                                                                                                Font: =StandardFont
+                                                                                                Height: =Parent.Height
+                                                                                                PaddingBottom: =0
+                                                                                                PaddingLeft: =0
+                                                                                                PaddingRight: =0
+                                                                                                PaddingTop: =0
+                                                                                                RadiusBottomLeft: =0
+                                                                                                RadiusBottomRight: =0
+                                                                                                RadiusTopLeft: =0
+                                                                                                RadiusTopRight: =0
+                                                                                                Size: =7
+                                                                                                Text: = //Upper(Left(First(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1) & Left(Last(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1))
+                                                                                                Tooltip: |-
+                                                                                                  =//$"Approver: {ThisItem.FEATURE_Approved_By}"
+                                                                                                Width: =Parent.Width
+                                                                                    - TextCanvas1_1:
+                                                                                        Control: Text@0.0.51
+                                                                                        Properties:
+                                                                                          Font: =StandardFont
+                                                                                          FontColor: =RGBA(255, 255, 255, 1)
+                                                                                          Height: =Parent.Height
+                                                                                          PaddingLeft: =40
+                                                                                          Text: |-
+                                                                                            =With(
+                                                                                                {SplitName: Split(ThisItem.'Created By'.DisplayName, ",")},
+                                                                                                $"{Last(SplitName).Value} {First(SplitName).Value}"
+                                                                                            )
+                                                                                            //ThisItem.SubmitterName
+                                                                                          VerticalAlign: =VerticalAlign.Middle
+                                                                                          Weight: ='TextCanvas.Weight'.Semibold
+                                                                                          Width: =Parent.Width
+                                                                                          Wrap: =false
+                                                                        - Container55:
+                                                                            Control: GroupContainer@1.3.0
+                                                                            Variant: ManualLayout
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderColor: =StandardBorderColor
+                                                                              BorderThickness: =1
+                                                                              DropShadow: =DropShadow.None
+                                                                              Fill: =RGBA(255, 255, 255, 1)
+                                                                              FillPortions: =0
+                                                                              Height: =35
+                                                                              RadiusBottomLeft: =10
+                                                                              RadiusBottomRight: =10
+                                                                              RadiusTopLeft: =10
+                                                                              RadiusTopRight: =10
+                                                                              Width: =140
+                                                                            Children:
+                                                                              - btn_add_solution:
+                                                                                  Control: Button@0.0.45
+                                                                                  Properties:
+                                                                                    Align: =Align.Center
+                                                                                    Appearance: ='ButtonCanvas.Appearance'.Subtle
+                                                                                    BorderRadius: =0
+                                                                                    BorderRadiusBottomLeft: =8
+                                                                                    BorderRadiusBottomRight: =8
+                                                                                    BorderRadiusTopLeft: =8
+                                                                                    BorderRadiusTopRight: =8
+                                                                                    Font: =StandardFont
+                                                                                    Height: =Parent.Height
+                                                                                    Icon: ="Add"
+                                                                                    IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                                                                                    OnSelect: =Set(DelayNoResultsTimer2, false); Set(DelayNoResultsTimer2, true); Concurrent(Set(EditProblemForm, false), Set(EditSolutionForm, true), Set(CurrentSelectedProblem, ThisItem), Set(CurrentSelectedSolution22, PROJECT_EVALUATION_SOLUTIONS@{}), Set(ShowProblemDetails, true), Set(ShowSolutionDetails, true), Set(NewSolution, true)); Navigate(ProblemsSolutionDetailsScrn, ScreenTransition.None)
+                                                                                    PaddingLeft: =8
+                                                                                    Text: ="Add Solution"
+                                                                                    VerticalAlign: =VerticalAlign.Middle
+                                                                                    Width: =Parent.Width
+                                                                  - ctnr_welcome_message_3:
+                                                                      Control: GroupContainer@1.3.0
+                                                                      Variant: AutoLayout
+                                                                      Properties:
+                                                                        AlignInContainer: =AlignInContainer.Start
+                                                                        BorderStyle: =BorderStyle.None
+                                                                        BorderThickness: =1
+                                                                        Fill: =RGBA(255, 255, 255, 1)
+                                                                        FillPortions: =0
+                                                                        Height: =35
+                                                                        LayoutDirection: =LayoutDirection.Horizontal
+                                                                        LayoutMinHeight: =35
+                                                                        LayoutMinWidth: =0
+                                                                        PaddingTop: =0.00
+                                                                        RadiusBottomLeft: =0
+                                                                        RadiusBottomRight: =0
+                                                                        RadiusTopLeft: =0
+                                                                        RadiusTopRight: =0
+                                                                        Visible: =IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID)) && gall_access_list_1.AllItemsCount > 0
+                                                                        Width: =Parent.Width
+                                                                        X: =0.00
+                                                                      Children:
+                                                                        - btn_hdr_solution:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              Align: =Align.Left
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =3
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =2
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinHeight: =20
+                                                                              LayoutMinWidth: =100
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =16
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Solution"
+                                                                              Width: =300
+                                                                              X: =73.10
+                                                                        - btn_hdr_submitter:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Start
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =3
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =1
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =100
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Submitter"
+                                                                              Width: =250
+                                                                              X: =1.43
+                                                                        - btn_hdr_assignedto:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Start
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =3
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =1
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =100
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Assigned To"
+                                                                              Width: =250
+                                                                              X: =1.43
+                                                                        - btn_hdr_upvotes:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =0
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =0.5
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =70
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Upvotes"
+                                                                              Width: =250
+                                                                              X: =328.04
+                                                                        - btn_hdr_downvotes:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =0
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =0.5
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =70
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Downvotes"
+                                                                              Width: =250
+                                                                              X: =328.04
+                                                                        - btn_hdr_comments:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =0
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =0.5
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =70
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Comments"
+                                                                              Width: =96
+                                                                              X: =328.04
+                                                                        - btn_hdr_status:
+                                                                            Control: Classic/Button@2.2.0
+                                                                            Properties:
+                                                                              AlignInContainer: =AlignInContainer.Center
+                                                                              BorderStyle: =BorderStyle.None
+                                                                              BorderThickness: =0
+                                                                              Color: =gblAppColors.GrayDark
+                                                                              DisplayMode: =DisplayMode.View
+                                                                              Fill: =RGBA(0, 0, 0, 0)
+                                                                              FillPortions: =1
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              HoverColor: =RGBA(255, 255, 255, 1)
+                                                                              LayoutMinWidth: =100
+                                                                              PaddingBottom: =0
+                                                                              PaddingLeft: =0
+                                                                              PaddingRight: =0.00
+                                                                              PaddingTop: =0.00
+                                                                              RadiusBottomLeft: =0
+                                                                              RadiusBottomRight: =0
+                                                                              RadiusTopLeft: =0
+                                                                              RadiusTopRight: =0
+                                                                              Size: =11
+                                                                              Text: ="Status"
+                                                                              Width: =180
+                                                                              X: =243.18
+                                                                  - Container27_10:
+                                                                      Control: GroupContainer@1.3.0
+                                                                      Variant: ManualLayout
+                                                                      Properties:
+                                                                        AlignInContainer: =AlignInContainer.Center
+                                                                        BorderColor: =ColorFade(StandardBorderColor, 60%)
+                                                                        BorderStyle: =BorderStyle.None
+                                                                        BorderThickness: =1
+                                                                        DropShadow: =DropShadow.None
+                                                                        Fill: =RGBA(255, 255, 255, 1)
+                                                                        FillPortions: =0
+                                                                        Height: =54
+                                                                        LayoutMinHeight: =0
+                                                                        PaddingRight: =0.00
+                                                                        PaddingTop: =0.00
+                                                                        RadiusBottomLeft: =0
+                                                                        RadiusBottomRight: =0
+                                                                        RadiusTopLeft: =0
+                                                                        RadiusTopRight: =0
+                                                                        Visible: =gall_access_list_1.AllItemsCount = 0
+                                                                        Width: |+
+                                                                          =Parent.Width 
+                                                                        X: =
+                                                                        Y: =
+                                                                      Children:
+                                                                        - lbl_application_title_13:
+                                                                            Control: Text@0.0.51
+                                                                            Properties:
+                                                                              Align: ='TextCanvas.Align'.Center
+                                                                              Font: =StandardFont
+                                                                              Height: =Parent.Height
+                                                                              PaddingLeft: =20
+                                                                              PaddingRight: =0
+                                                                              Text: ="There are currently no solutions added to this request. Click the add solution button to add a new solution."
+                                                                              VerticalAlign: =VerticalAlign.Middle
+                                                                              Weight: ='TextCanvas.Weight'.Regular
+                                                                              Width: =Parent.Width
+                                                                              Wrap: =false
+                                                                  - Rectangle13_1:
+                                                                      Control: Rectangle@2.3.0
+                                                                      Properties:
+                                                                        BorderStyle: =BorderStyle.None
+                                                                        Fill: =RGBA(194, 194, 194, 1)
+                                                                        Height: =1
+                                                                        OnSelect: =
+                                                                        Width: =Parent.Width
+                                                                        Y: =ctnr_main_page_content_2.Y + ctnr_main_page_content_2.Height
+                                                                  - Container2_16:
+                                                                      Control: GroupContainer@1.3.0
+                                                                      Variant: ManualLayout
+                                                                      Properties:
+                                                                        AlignInContainer: =AlignInContainer.Center
+                                                                        Fill: =RGBA(255, 255, 255, 1)
+                                                                        FillPortions: =0
+                                                                        Height: =Min(400, gall_access_list_1.AllItemsCount * 60)
+                                                                        LayoutMinWidth: =0
+                                                                        PaddingRight: =0.00
+                                                                        PaddingTop: =0.00
+                                                                        Visible: =IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID))
+                                                                        Width: =Parent.Width
+                                                                        X: =0.00
+                                                                      Children:
+                                                                        - gall_access_list_1:
+                                                                            Control: Gallery@2.15.0
+                                                                            Variant: Vertical
+                                                                            Properties:
+                                                                              Fill: =RGBA(255, 255, 255, 1)
+                                                                              FocusedBorderThickness: =0
+                                                                              Height: '=Parent.Height '
+                                                                              Items: =Sort(Filter(PROJECT_EVALUATION_SOLUTIONS, PROJECT_EVALUATION_PROBLEMS_ID = ThisItem.ID), Created, SortOrder.Ascending)
+                                                                              OnSelect: =Select(Button1_1)
+                                                                              TemplatePadding: =0
+                                                                              TemplateSize: |+
+                                                                                =60
+                                                                              Width: =Parent.Width
+                                                                              X: =0.00
+                                                                            Children:
+                                                                              - Container27_8:
+                                                                                  Control: GroupContainer@1.3.0
+                                                                                  Variant: ManualLayout
+                                                                                  Properties:
+                                                                                    BorderColor: =ColorFade(StandardBorderColor, 60%)
+                                                                                    BorderThickness: =1
+                                                                                    DropShadow: =DropShadow.None
+                                                                                    Fill: =RGBA(255, 255, 255, 1)
+                                                                                    Height: '=Parent.TemplateHeight '
+                                                                                    PaddingRight: =0.00
+                                                                                    PaddingTop: =0.00
+                                                                                    RadiusBottomLeft: =0
+                                                                                    RadiusBottomRight: =0
+                                                                                    RadiusTopLeft: =0
+                                                                                    RadiusTopRight: =0
+                                                                                    Width: '=Parent.TemplateWidth '
+                                                                                    X: =(Parent.TemplateWidth - Self.Width ) / 2
+                                                                                    Y: =(Parent.TemplateHeight - Self.Height) / 2
+                                                                                  Children:
+                                                                                    - Container34:
+                                                                                        Control: GroupContainer@1.3.0
+                                                                                        Variant: AutoLayout
+                                                                                        Properties:
+                                                                                          BorderStyle: =BorderStyle.None
+                                                                                          DropShadow: =DropShadow.None
+                                                                                          Height: =Parent.Height
+                                                                                          LayoutDirection: =LayoutDirection.Horizontal
+                                                                                          RadiusBottomLeft: =0
+                                                                                          RadiusBottomRight: =0
+                                                                                          RadiusTopLeft: =0
+                                                                                          RadiusTopRight: =0
+                                                                                          Width: =Parent.Width
+                                                                                        Children:
+                                                                                          - lbl_solution_name:
+                                                                                              Control: Text@0.0.51
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                FillPortions: =2
+                                                                                                Font: =StandardFont
+                                                                                                Height: =28
+                                                                                                LayoutMinWidth: =100
+                                                                                                PaddingLeft: =15
+                                                                                                PaddingRight: =15
+                                                                                                Text: =ThisItem.SOLUTION_NAME
+                                                                                                VerticalAlign: =VerticalAlign.Middle
+                                                                                                Weight: ='TextCanvas.Weight'.Regular
+                                                                                                Width: =btn_hdr_solution.Width -2
+                                                                                                Wrap: =false
+                                                                                          - ctnr_submitter_card:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                BorderStyle: =BorderStyle.None
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                Height: '=Parent.Height '
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutMinWidth: =100
+                                                                                                PaddingLeft: =If(App.Width > 1700, 220)
+                                                                                                PaddingRight: =0.00
+                                                                                                PaddingTop: =0.00
+                                                                                                RadiusBottomLeft: =8
+                                                                                                RadiusBottomRight: =8
+                                                                                                RadiusTopLeft: =8
+                                                                                                RadiusTopRight: =8
+                                                                                                Width: =btn_hdr_submitter.Width
+                                                                                                X: =btn_hdr_submitter.X //btn_hdr_upvotes.X + (( btn_hdr_upvotes.Width - Self.Width) / 2)
+                                                                                                Y: =(Parent.Height - Self.Height) /2
+                                                                                              Children:
+                                                                                                - Container11_5:
+                                                                                                    Control: GroupContainer@1.3.0
+                                                                                                    Variant: ManualLayout
+                                                                                                    Properties:
+                                                                                                      AlignInContainer: =AlignInContainer.SetByContainer
+                                                                                                      DropShadow: =DropShadow.None
+                                                                                                      FillPortions: =0
+                                                                                                      Height: =30
+                                                                                                      RadiusBottomLeft: =0
+                                                                                                      RadiusBottomRight: =0
+                                                                                                      RadiusTopLeft: =0
+                                                                                                      RadiusTopRight: =0
+                                                                                                      Width: =Min(Parent.Width - 20, 300)
+                                                                                                    Children:
+                                                                                                      - Rectangle3_5:
+                                                                                                          Control: Rectangle@2.3.0
+                                                                                                          Properties:
+                                                                                                            Fill: =RGBA(255, 255, 255, 1)
+                                                                                                            Height: =Parent.Height
+                                                                                                            OnSelect: =
+                                                                                                            Width: =Parent.Width
+                                                                                                      - Container26_4:
+                                                                                                          Control: GroupContainer@1.3.0
+                                                                                                          Variant: ManualLayout
+                                                                                                          Properties:
+                                                                                                            DropShadow: =DropShadow.None
+                                                                                                            Height: =25
+                                                                                                            RadiusBottomLeft: =90
+                                                                                                            RadiusBottomRight: =90
+                                                                                                            RadiusTopLeft: =90
+                                                                                                            RadiusTopRight: =90
+                                                                                                            Width: =25
+                                                                                                            Y: =(Parent.Height - Self.Height) /2
+                                                                                                          Children:
+                                                                                                            - Avatar1_4:
+                                                                                                                Control: Avatar@1.0.40
+                                                                                                                Properties:
+                                                                                                                  Appearance: ='Avatar.Appearance'.Brand
+                                                                                                                  Badge: ='Avatar.Badge'.None
+                                                                                                                  BasePaletteColor: =RGBA(133, 195, 242, 0.5)
+                                                                                                                  Height: '=Parent.Height '
+                                                                                                                  Image: =
+                                                                                                                  Name: =ThisItem.'Created By'.DisplayName
+                                                                                                                  Visible: =!Image7_1.Visible
+                                                                                                                  Width: '=Parent.Width '
+                                                                                                            - Image7_1:
+                                                                                                                Control: Image@2.2.3
+                                                                                                                Properties:
+                                                                                                                  Height: =Parent.Height
+                                                                                                                  Image: =If(Self.Visible, IfError(Office365Users.UserPhotoV2(ThisItem.'Created By'.Email), Blank()))
+                                                                                                                  ImagePosition: =ImagePosition.Fill
+                                                                                                                  Visible: |-
+                                                                                                                    =With(
+                                                                                                                        {
+                                                                                                                            UserPhotoMetadata: IfError(Office365Users.UserPhotoMetadata(ThisItem.'Created By'.Email), Blank())
+                                                                                                                        },
+                                                                                                                        // Check if the user photo metadata is not blank or error
+                                                                                                                        If(
+                                                                                                                            !IsBlankOrError(UserPhotoMetadata.HasPhoto),
+                                                                                                                            // Return the HasPhoto property
+                                                                                                                            UserPhotoMetadata.HasPhoto
+                                                                                                                        )
+                                                                                                                    )
+                                                                                                                  Width: =Parent.Width
+                                                                                                            - Button1_5:
+                                                                                                                Control: Classic/Button@2.2.0
+                                                                                                                Properties:
+                                                                                                                  BorderStyle: =BorderStyle.None
+                                                                                                                  DisplayMode: =DisplayMode.View
+                                                                                                                  Fill: =RGBA(0, 0, 0, 0)
+                                                                                                                  Font: =StandardFont
+                                                                                                                  Height: =Parent.Height
+                                                                                                                  PaddingBottom: =0
+                                                                                                                  PaddingLeft: =0
+                                                                                                                  PaddingRight: =0
+                                                                                                                  PaddingTop: =0
+                                                                                                                  RadiusBottomLeft: =0
+                                                                                                                  RadiusBottomRight: =0
+                                                                                                                  RadiusTopLeft: =0
+                                                                                                                  RadiusTopRight: =0
+                                                                                                                  Size: =7
+                                                                                                                  Text: = //Upper(Left(First(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1) & Left(Last(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1))
+                                                                                                                  Tooltip: |-
+                                                                                                                    =//$"Approver: {ThisItem.FEATURE_Approved_By}"
+                                                                                                                  Width: =Parent.Width
+                                                                                                      - TextCanvas1:
+                                                                                                          Control: Text@0.0.51
+                                                                                                          Properties:
+                                                                                                            Font: =StandardFont
+                                                                                                            Height: =24
+                                                                                                            PaddingLeft: =30
+                                                                                                            Text: |-
+                                                                                                              =With(
+                                                                                                                  {SplitName: Split(ThisItem.'Created By'.DisplayName, ",")},
+                                                                                                                  $"{Last(SplitName).Value} {First(SplitName).Value}"
+                                                                                                              )
+                                                                                                            VerticalAlign: =VerticalAlign.Middle
+                                                                                                            Width: =Parent.Width
+                                                                                                            Wrap: =false
+                                                                                                            Y: =(Parent.Height - Self.Height) /2
+                                                                                          - ctnr_assignedto_card:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                BorderStyle: =BorderStyle.None
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                Height: '=Parent.Height '
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutMinWidth: =100
+                                                                                                PaddingLeft: =If(App.Width > 1700, 220)
+                                                                                                PaddingRight: =0.00
+                                                                                                PaddingTop: =0.00
+                                                                                                RadiusBottomLeft: =8
+                                                                                                RadiusBottomRight: =8
+                                                                                                RadiusTopLeft: =8
+                                                                                                RadiusTopRight: =8
+                                                                                                Width: =btn_hdr_submitter.Width
+                                                                                                X: =btn_hdr_upvotes.X + (( btn_hdr_upvotes.Width - Self.Width) / 2)
+                                                                                                Y: =(Parent.Height - Self.Height) /2
+                                                                                              Children:
+                                                                                                - Container11_6:
+                                                                                                    Control: GroupContainer@1.3.0
+                                                                                                    Variant: ManualLayout
+                                                                                                    Properties:
+                                                                                                      AlignInContainer: =AlignInContainer.SetByContainer
+                                                                                                      DropShadow: =DropShadow.None
+                                                                                                      FillPortions: =0
+                                                                                                      Height: =30
+                                                                                                      RadiusBottomLeft: =0
+                                                                                                      RadiusBottomRight: =0
+                                                                                                      RadiusTopLeft: =0
+                                                                                                      RadiusTopRight: =0
+                                                                                                      Width: =Min(Parent.Width - 20, 300)
+                                                                                                    Children:
+                                                                                                      - Rectangle3_6:
+                                                                                                          Control: Rectangle@2.3.0
+                                                                                                          Properties:
+                                                                                                            Fill: =RGBA(255, 255, 255, 1)
+                                                                                                            Height: =Parent.Height
+                                                                                                            OnSelect: =
+                                                                                                            Width: =Parent.Width
+                                                                                                      - Container26_7:
+                                                                                                          Control: GroupContainer@1.3.0
+                                                                                                          Variant: ManualLayout
+                                                                                                          Properties:
+                                                                                                            DropShadow: =DropShadow.None
+                                                                                                            Height: =25
+                                                                                                            RadiusBottomLeft: =90
+                                                                                                            RadiusBottomRight: =90
+                                                                                                            RadiusTopLeft: =90
+                                                                                                            RadiusTopRight: =90
+                                                                                                            Width: =25
+                                                                                                            Y: =(Parent.Height - Self.Height) /2
+                                                                                                          Children:
+                                                                                                            - Avatar1_7:
+                                                                                                                Control: Avatar@1.0.40
+                                                                                                                Properties:
+                                                                                                                  Appearance: ='Avatar.Appearance'.Brand
+                                                                                                                  Badge: ='Avatar.Badge'.None
+                                                                                                                  BasePaletteColor: =RGBA(133, 195, 242, 0.5)
+                                                                                                                  Height: '=Parent.Height '
+                                                                                                                  Image: =
+                                                                                                                  Name: =ThisItem.ASSIGNED_TO.DisplayName
+                                                                                                                  Visible: =!Image7_8.Visible
+                                                                                                                  Width: '=Parent.Width '
+                                                                                                            - Image7_8:
+                                                                                                                Control: Image@2.2.3
+                                                                                                                Properties:
+                                                                                                                  Height: =Parent.Height
+                                                                                                                  Image: =If(Self.Visible, IfError(Office365Users.UserPhotoV2(ThisItem.ASSIGNED_TO.Email), Blank()))
+                                                                                                                  ImagePosition: =ImagePosition.Fill
+                                                                                                                  Visible: |-
+                                                                                                                    =With(
+                                                                                                                        {
+                                                                                                                            UserPhotoMetadata: IfError(Office365Users.UserPhotoMetadata(ThisItem.'Created By'.Email), Blank())
+                                                                                                                        },
+                                                                                                                        // Check if the user photo metadata is not blank or error
+                                                                                                                        If(
+                                                                                                                            !IsBlankOrError(UserPhotoMetadata.HasPhoto),
+                                                                                                                            // Return the HasPhoto property
+                                                                                                                            UserPhotoMetadata.HasPhoto
+                                                                                                                        )
+                                                                                                                    )
+                                                                                                                  Width: =Parent.Width
+                                                                                                            - Button1_10:
+                                                                                                                Control: Classic/Button@2.2.0
+                                                                                                                Properties:
+                                                                                                                  BorderStyle: =BorderStyle.None
+                                                                                                                  DisplayMode: =DisplayMode.View
+                                                                                                                  Fill: =RGBA(0, 0, 0, 0)
+                                                                                                                  Font: =StandardFont
+                                                                                                                  Height: =Parent.Height
+                                                                                                                  PaddingBottom: =0
+                                                                                                                  PaddingLeft: =0
+                                                                                                                  PaddingRight: =0
+                                                                                                                  PaddingTop: =0
+                                                                                                                  RadiusBottomLeft: =0
+                                                                                                                  RadiusBottomRight: =0
+                                                                                                                  RadiusTopLeft: =0
+                                                                                                                  RadiusTopRight: =0
+                                                                                                                  Size: =7
+                                                                                                                  Text: = //Upper(Left(First(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1) & Left(Last(Split(ThisItem.FEATURE_Approved_By, " ")).Value, 1))
+                                                                                                                  Tooltip: |-
+                                                                                                                    =//$"Approver: {ThisItem.FEATURE_Approved_By}"
+                                                                                                                  Width: =Parent.Width
+                                                                                                      - TextCanvas1_2:
+                                                                                                          Control: Text@0.0.51
+                                                                                                          Properties:
+                                                                                                            Font: =StandardFont
+                                                                                                            Height: =24
+                                                                                                            PaddingLeft: =30
+                                                                                                            Text: =ThisItem.ASSIGNED_TO.DisplayName
+                                                                                                            VerticalAlign: =VerticalAlign.Middle
+                                                                                                            Width: =Parent.Width - Self.X - 40
+                                                                                                            Wrap: =false
+                                                                                                            Y: =(Parent.Height - Self.Height) /2
+                                                                                          - ctnr_upvote_btn:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                FillPortions: =0.5
+                                                                                                Height: =Parent.Height
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                                                                LayoutMinWidth: =70
+                                                                                                PaddingTop: =0.00
+                                                                                                RadiusBottomLeft: =8
+                                                                                                RadiusBottomRight: =8
+                                                                                                RadiusTopLeft: =8
+                                                                                                RadiusTopRight: =8
+                                                                                                Width: =btn_hdr_upvotes.Width
+                                                                                              Children:
+                                                                                                - Container1:
+                                                                                                    Control: GroupContainer@1.3.0
+                                                                                                    Variant: ManualLayout
+                                                                                                    Properties:
+                                                                                                      AlignInContainer: =AlignInContainer.Center
+                                                                                                      DropShadow: =DropShadow.None
+                                                                                                      FillPortions: =0
+                                                                                                      Height: =40
+                                                                                                      RadiusBottomLeft: =0
+                                                                                                      RadiusBottomRight: =0
+                                                                                                      RadiusTopLeft: =0
+                                                                                                      RadiusTopRight: =0
+                                                                                                      Width: =60
+                                                                                                      X: =ctnr_upvote_btn.X + (ctnr_upvote_btn.Width / 2)
+                                                                                                    Children:
+                                                                                                      - btn_random_value_2:
+                                                                                                          Control: Button@0.0.45
+                                                                                                          Properties:
+                                                                                                            Align: =Align.Left
+                                                                                                            Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                                                            Icon: ="Chat"
+                                                                                                            Layout: ='ButtonCanvas.Layout'.TextOnly
+                                                                                                            PaddingLeft: =35
+                                                                                                            PaddingRight: =0
+                                                                                                            Text: |-
+                                                                                                              =//RandBetween(1, 100)
+                                                                                                              CountA(Filter(PROJECT_EVAL_SOLUTION_VOTES, SOLUTION_ID = ThisItem.ID && VOTE.Value = "Upvote").ID)
+                                                                                                            Width: =60
+                                                                                                            X: =0 //(Parent.Width - Self.Width) / 2
+                                                                                                            Y: =(Parent.Height - Self.Height) / 2
+                                                                                                      - Image1:
+                                                                                                          Control: Image@2.2.3
+                                                                                                          Properties:
+                                                                                                            Height: =20
+                                                                                                            Image: |-
+                                                                                                              =If(!IsBlank(LookUp(PROJECT_EVAL_SOLUTION_VOTES, SOLUTION_ID = ThisItem.ID && VOTE.Value = "Upvote" && 'Created By'.Email = UserDetailsVar.UserEmail).ID), gblAppIcons.LikeThumb, gblAppIcons.LikeThumbOutline
+                                                                                                              )
+                                                                                                            Width: =20
+                                                                                                            Y: =(Parent.Height - Self.Height)/ 2
+                                                                                          - ctnr_downvote_btn:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                FillPortions: =0.5
+                                                                                                Height: =Parent.Height
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                                                                LayoutMinWidth: =70
+                                                                                                PaddingTop: =0.00
+                                                                                                RadiusBottomLeft: =8
+                                                                                                RadiusBottomRight: =8
+                                                                                                RadiusTopLeft: =8
+                                                                                                RadiusTopRight: =8
+                                                                                                Width: =btn_hdr_downvotes.Width
+                                                                                                X: '=btn_hdr_downvotes.X '
+                                                                                              Children:
+                                                                                                - Container1_1:
+                                                                                                    Control: GroupContainer@1.3.0
+                                                                                                    Variant: ManualLayout
+                                                                                                    Properties:
+                                                                                                      AlignInContainer: =AlignInContainer.Center
+                                                                                                      DropShadow: =DropShadow.None
+                                                                                                      FillPortions: =0
+                                                                                                      Height: =40
+                                                                                                      RadiusBottomLeft: =0
+                                                                                                      RadiusBottomRight: =0
+                                                                                                      RadiusTopLeft: =0
+                                                                                                      RadiusTopRight: =0
+                                                                                                      Width: =60
+                                                                                                    Children:
+                                                                                                      - btn_random_value_3:
+                                                                                                          Control: Button@0.0.45
+                                                                                                          Properties:
+                                                                                                            Align: =Align.Left
+                                                                                                            Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                                                            Icon: ="Chat"
+                                                                                                            Layout: ='ButtonCanvas.Layout'.TextOnly
+                                                                                                            PaddingLeft: =35
+                                                                                                            PaddingRight: =0
+                                                                                                            Text: |-
+                                                                                                              =//RandBetween(1, 100)
+                                                                                                              CountA(Filter(PROJECT_EVAL_SOLUTION_VOTES, SOLUTION_ID = ThisItem.ID && VOTE.Value = "Downvote").ID)
+                                                                                                            Width: |+
+                                                                                                              =60
+                                                                                                            X: =(Parent.Width - Self.Width) / 2
+                                                                                                            Y: =(Parent.Height - Self.Height) / 2
+                                                                                                      - Image1_1:
+                                                                                                          Control: Image@2.2.3
+                                                                                                          Properties:
+                                                                                                            Height: =20
+                                                                                                            Image: |-
+                                                                                                              =If(!IsBlank(LookUp(PROJECT_EVAL_SOLUTION_VOTES, SOLUTION_ID = ThisItem.ID && VOTE.Value = "Downvote" && 'Created By'.Email = UserDetailsVar.UserEmail).ID), gblAppIcons.DislikeThumb, gblAppIcons.DislikeThumbOutline
+                                                                                                              )
+                                                                                                            Width: =20
+                                                                                                            Y: =(Parent.Height - Self.Height)/ 2
+                                                                                          - ctnr_comment_btn:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.SetByContainer
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                FillPortions: =0.5
+                                                                                                Height: =Parent.Height
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                                                                LayoutMinWidth: =70
+                                                                                                PaddingTop: =0.00
+                                                                                                RadiusBottomLeft: =8
+                                                                                                RadiusBottomRight: =8
+                                                                                                RadiusTopLeft: =8
+                                                                                                RadiusTopRight: =8
+                                                                                                Width: =btn_hdr_comments.Width
+                                                                                                X: '=btn_hdr_comments.X '
+                                                                                              Children:
+                                                                                                - Container64:
+                                                                                                    Control: GroupContainer@1.3.0
+                                                                                                    Variant: ManualLayout
+                                                                                                    Properties:
+                                                                                                      AlignInContainer: =AlignInContainer.Center
+                                                                                                      DropShadow: =DropShadow.None
+                                                                                                      FillPortions: =0
+                                                                                                      Height: =32
+                                                                                                      RadiusBottomLeft: =0
+                                                                                                      RadiusBottomRight: =0
+                                                                                                      RadiusTopLeft: =0
+                                                                                                      RadiusTopRight: =0
+                                                                                                      Width: |+
+                                                                                                        =60
+                                                                                                    Children:
+                                                                                                      - btn_random_value_1:
+                                                                                                          Control: Button@0.0.45
+                                                                                                          Properties:
+                                                                                                            Align: =Align.Left
+                                                                                                            Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                                                                                            Font: =StandardFont
+                                                                                                            Icon: ="Chat"
+                                                                                                            IconStyle: |-
+                                                                                                              =If(IsBlank(LookUp(PROJECT_EVAL_SOLUTION_COMMENTS, PARENT_ID = ThisItem.ID && COMMENT_TYPE.Value = "Solution").ID),
+                                                                                                              'ButtonCanvas.IconStyle'.Outline, 'ButtonCanvas.IconStyle'.Filled)
+                                                                                                            PaddingLeft: =15
+                                                                                                            PaddingRight: =0
+                                                                                                            Text: |-
+                                                                                                              =//RandBetween(1, 100)
+                                                                                                              CountA(Filter(PROJECT_EVAL_SOLUTION_COMMENTS, PARENT_ID = ThisItem.ID && COMMENT_TYPE.Value = "Solution").ID)
+                                                                                                            Width: =60
+                                                                                                      - Circle1:
+                                                                                                          Control: Circle@2.3.0
+                                                                                                          Properties:
+                                                                                                            Fill: =RGBA(189, 49, 51, 1)
+                                                                                                            Height: =10
+                                                                                                            Visible: |-
+                                                                                                              =//CountA(Filter(PROJECT_EVAL_SOLUTION_COMMENTS, PARENT_ID = ThisItem.ID, COMMENT_TYPE.Value = "Solution").ID) > CountA(Filter(PROJECT_EVAL_SOLUTION_COMMENTS_READ_RECEIPTS, SOLUTION_ID = ThisItem.ID).ID)
+                                                                                                              false
+                                                                                                            Width: =10
+                                                                                                            X: =30
+                                                                                                            Y: =2
+                                                                                          - ctnr_status:
+                                                                                              Control: GroupContainer@1.3.0
+                                                                                              Variant: AutoLayout
+                                                                                              Properties:
+                                                                                                AlignInContainer: =AlignInContainer.Center
+                                                                                                DropShadow: =DropShadow.None
+                                                                                                Height: =32
+                                                                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                                                                LayoutMinHeight: =20
+                                                                                                LayoutMinWidth: =100
+                                                                                                RadiusBottomLeft: =0
+                                                                                                RadiusBottomRight: =0
+                                                                                                RadiusTopLeft: =0
+                                                                                                RadiusTopRight: =0
+                                                                                                Width: =110
+                                                                                                X: =40
+                                                                                                Y: =40
+                                                                                              Children:
+                                                                                                - Circle2_1:
+                                                                                                    Control: Circle@2.3.0
+                                                                                                    Properties:
+                                                                                                      Fill: |-
+                                                                                                        =Switch(
+                                                                                                            lbl_escalation_type_value_1.Text,
+                                                                                                            "Draft", ColorValue("#A8E6CF"),  // Light Green
+                                                                                                            "Published Draft", ColorValue("#FFD3B6"),  // Light Peach
+                                                                                                            "Ready for Review", ColorValue("#FFAAA5"),  // Light Pink
+                                                                                                            "Approved", ColorValue("#B3E5FC"),  // Light Blue
+                                                                                                            "Rejected", ColorValue("#FF8C94"),  // Light Red
+                                                                                                            "Completed", ColorValue("#D1C4E9"),  // Light Purple
+                                                                                                            Color.Gray
+                                                                                                        )
+                                                                                                      Height: =12
+                                                                                                      OnSelect: =
+                                                                                                      Tooltip: =
+                                                                                                      Width: =12
+                                                                                                      X: =10
+                                                                                                      Y: =(Parent.Height- Self.Height ) / 2
+                                                                                                - lbl_escalation_type_value_1:
+                                                                                                    Control: Text@0.0.51
+                                                                                                    Properties:
+                                                                                                      AutoHeight: =true
+                                                                                                      Font: =StandardFont
+                                                                                                      FontColor: =RGBA(0, 0, 0, 1)
+                                                                                                      Height: =Parent.Height
+                                                                                                      PaddingLeft: =10
+                                                                                                      PaddingRight: =5
+                                                                                                      Text: |-
+                                                                                                        =//Switch(RandBetween(1, 3),   3, "Rejected", 2, "Approved", 1, "Pending")
+                                                                                                        ThisItem.SOLUTION_STATUS.Value
+                                                                                                      VerticalAlign: =VerticalAlign.Middle
+                                                                                                      Weight: ='TextCanvas.Weight'.Regular
+                                                                                                      Width: |+
+                                                                                                        =80
+                                                                                                      Wrap: =false
+                                                                                    - Button1_1:
+                                                                                        Control: Classic/Button@2.2.0
+                                                                                        Properties:
+                                                                                          BorderStyle: =BorderStyle.None
+                                                                                          BorderThickness: =0
+                                                                                          Color: =Color.Transparent
+                                                                                          DisabledFill: =Color.Transparent
+                                                                                          Fill: =Color.Transparent
+                                                                                          Font: =StandardFont
+                                                                                          Height: =Parent.Height
+                                                                                          HoverColor: =RGBA(211, 211, 211, 1)
+                                                                                          HoverFill: =RGBA(36, 75, 99, 0.11)
+                                                                                          OnSelect: |+
+                                                                                            =Set(DelayNoResultsTimer2, false); Set(DelayNoResultsTimer2, true);Concurrent(
+                                                                                                Set(NewSolutionForm, false),
+                                                                                                Set(EditSolutionForm, false),
+                                                                                                Set(CurrentSelectedSolution22, ThisItem),
+                                                                                                Set(CurrentSelectedProblem, LookUp(PROJECT_EVALUATION_PROBLEMS, ID = ThisItem.PROJECT_EVALUATION_PROBLEMS_ID)),
+                                                                                                Set(ShowSolutionDetails, true),
+                                                                                                Set(NewSolution, false));
+                                                                                                Navigate(ProblemsSolutionDetailsScrn, ScreenTransition.None);
+
+                                                                                                /*
+                                                                                                //Read receipt formula
+                                                                                            ForAll(
+                                                                                                // Filter comments to find those with the specified parent ID and comment type
+                                                                                                Filter(
+                                                                                                    PROJECT_EVAL_SOLUTION_COMMENTS,
+                                                                                                    PARENT_ID = ThisItem.ID,
+                                                                                                    COMMENT_TYPE.Value = "Solution"
+                                                                                                ) As CommentsAs,
+                                                                                                // Check if there is no existing read receipt for the current comment by the current user
+                                                                                                If(
+                                                                                                    IsBlank(
+                                                                                                        LookUp(
+                                                                                                            PROJECT_EVAL_SOLUTION_COMMENTS_READ_RECEIPTS,
+                                                                                                            COMMENT_ID = CommentsAs.ID && 'Created By'.Email = UserDetailsVar.UserEmail
+                                                                                                        )
+                                                                                                    ),
+                                                                                                    // Create a new read receipt record
+                                                                                                    Patch(
+                                                                                                        PROJECT_EVAL_SOLUTION_COMMENTS_READ_RECEIPTS,
+                                                                                                        Defaults(PROJECT_EVAL_SOLUTION_COMMENTS_READ_RECEIPTS),
+                                                                                                        { COMMENT_ID: CommentsAs.ID, COMMENT_TYPE: { Value: "Solution" }, SOLUTION_ID: ThisItem.ID }
+                                                                                                    )
+                                                                                                )
+                                                                                            )
+                                                                                            */
+                                                                                          PressedFill: =Color.Transparent
+                                                                                          RadiusBottomLeft: =0
+                                                                                          RadiusBottomRight: =0
+                                                                                          RadiusTopLeft: =0
+                                                                                          RadiusTopRight: =0
+                                                                                          Size: =5.35
+                                                                                          Text: =
+                                                                                          Tooltip: =ThisItem.SOLUTION_NAME
+                                                                                          Visible: |-
+                                                                                            =//!IsStudioMode
+                                                                                            true
+                                                                                          Width: =Parent.Width
+                                                                                          X: =0.00
+                                                                  - SpacerHeader_17:
+                                                                      Control: Classic/Button@2.2.0
+                                                                      Properties:
+                                                                        BorderStyle: =BorderStyle.None
+                                                                        BorderThickness: =3
+                                                                        Color: =gblAppColors.GrayDark
+                                                                        DisplayMode: =DisplayMode.View
+                                                                        Fill: =RGBA(0, 0, 0, 0)
+                                                                        Font: =StandardFont
+                                                                        Height: =0
+                                                                        HoverColor: =RGBA(255, 255, 255, 1)
+                                                                        LayoutMinWidth: =Parent.Width * 0.1
+                                                                        PaddingBottom: =0
+                                                                        PaddingLeft: =0
+                                                                        PaddingRight: =0.00
+                                                                        PaddingTop: =0.00
+                                                                        RadiusBottomLeft: =0
+                                                                        RadiusBottomRight: =0
+                                                                        RadiusTopLeft: =0
+                                                                        RadiusTopRight: =0
+                                                                        Size: =2.74
+                                                                        Text: =
+                                                                        Visible: =IsBlank(LookUp( CurrentCollapsedProblems, ID = ThisItem.ID))
+                                                                        Width: =0
+                                                                        X: =220.71
+                                                            - Rectangle13:
+                                                                Control: Rectangle@2.3.0
+                                                                Properties:
+                                                                  Fill: =RGBA(0, 0, 0, 0)
+                                                                  Height: =20
+                                                                  OnSelect: =Select(Parent)
+                                                                  Y: =ctnr_main_page_content_2.Y + ctnr_main_page_content_2.Height
+      - LoadingAnimation_cmp_5:
+          Control: CanvasComponent
+          ComponentName: LoadingAnimation_cmp
+          Properties:
+            Height: =App.Height + 1
+            Visible: =!IsStudioMode && DelayNoResultsTimer2 && timer_delay_no_results_search.Value < 1500
+            Width: '=App.Width '

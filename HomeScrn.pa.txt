@@ -1,0 +1,439 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  HomeScrn:
+    Properties:
+      Fill: =RGBA(245,245,245, 1)
+      Height: =App.Height
+      OnVisible: |+
+        =
+      Width: =App.Width
+    Children:
+      - timer_delay_no_results_search_2:
+          Control: Timer@2.1.0
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(0, 0, 0, 0)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            DisplayMode: =DisplayMode.View
+            Duration: =2000
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: =
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Reset: =!DelayNoResultsTimer2
+            Start: = DelayNoResultsTimer2
+            X: =(Parent.Width - Self.Width) /2
+            Y: =(Parent.Height - Self.Height ) / 2
+      - Rectangle5_8:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - Rectangle5_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(39, 84, 0, 0.8)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - HtmlText1_3:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            DisabledBorderColor: =RGBA(56, 56, 56, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height
+            HtmlText: |-
+              ="<div style='background: linear-gradient(to bottom, #6B7A7E 10%, #8A979A 40%, #A0B0B4 70%, #C0D0D4 100%); height: " & Self.Height-1 & "px; width: 100%;'></div>"
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            Size: =3.53
+            Width: =Parent.Width
+            X: =0.00
+      - Image3:
+          Control: Image@2.2.3
+          Properties:
+            Height: =Parent.Height
+            Image: ='App Background'
+            ImagePosition: =ImagePosition.Fill
+            Width: =Parent.Width
+      - Image2_2:
+          Control: Image@2.2.3
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Height: =Parent.Height
+            Image: ='richard-horvath-_nWaeTF6qo0-unsplash'
+            ImagePosition: =ImagePosition.Fill
+            Transparency: =0.95
+            Width: =Parent.Width
+      - Image6_2:
+          Control: Image@2.2.3
+          Properties:
+            Height: =Parent.Height
+            Image: ='webb-dark'
+            ImagePosition: =ImagePosition.Tile
+            Transparency: =0.7
+            Width: =Parent.Width
+      - Rectangle5_10:
+          Control: Rectangle@2.3.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(211, 211, 211, 0.8)
+            Height: =Parent.Height
+            Width: =Parent.Width
+      - Container5_2:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingRight: =0.00
+            PaddingTop: =0.00
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            X: =0.00
+          Children:
+            - ScreenContainer1_2:
+                Control: GroupContainer@1.3.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(245, 245, 245, 0)
+                  FillPortions: =0
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: |-
+                    =If(App.Width > 760, LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                    //LayoutJustifyContent.Start
+                  LayoutMinWidth: =Parent.Width - 100
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                  X: =0.00
+                Children:
+                  - Comp_Nav_Bar_3:
+                      Control: CanvasComponent
+                      ComponentName: Comp_Nav_Bar
+                      Properties:
+                        Height: =App.Height
+                        Width: =145
+                  - Container8:
+                      Control: GroupContainer@1.3.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.Width - Comp_Nav_Bar_3.Width
+                      Children:
+                        - Container44_2:
+                            Control: GroupContainer@1.3.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(71, 101, 115, 0.8)
+                              FillPortions: =0
+                              Height: =50
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lbl_selected_business_problems_1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    Font: =StandardFont
+                                    FontColor: =RGBA(255, 255, 255, 1)
+                                    Height: =50
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =22
+                                    Text: =$"Welcome to the Project Evaluation Center {UserDetailsVar.UserFirstName}!"
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Weight: ='TextCanvas.Weight'.Bold
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                        - Rectangle5_7:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              Fill: =RGBA(201, 201, 201, 1)
+                              Height: =1
+                              OnSelect: =
+                              Width: =Parent.Width
+                              Y: =Parent.Height - 1
+                        - Rectangle5_11:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              DisplayMode: =DisplayMode.View
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Height: =15
+                              OnSelect: =
+                              Width: =Parent.Width
+                              Y: =Parent.Height - 1
+                        - MainContainer1_3:
+                            Control: GroupContainer@1.3.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              EnableChildFocus: =false
+                              FillPortions: =0
+                              Height: =Parent.Height - Container44_2.Height - 18
+                              LayoutDirection: =If(App.Width > 760, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+                              LayoutGap: |+
+                                =20
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =
+                              LayoutOverflowY: =LayoutOverflow.Scroll
+                              LayoutWrap: =true
+                              PaddingBottom: =50
+                              PaddingLeft: =If(App.Width > 1700, 100, 25)
+                              PaddingRight: =If(App.Width > 1700, 100, 25)
+                              PaddingTop: =25
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width - Self.X
+                              X: =0.00
+                            Children:
+                              - Container10_2:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Height: =Min(400, Parent.Height - 200)
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                  Children:
+                                    - Container6_4:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - Image5_5:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Height: =200
+                                                Image: ='ICN-Generic_Business_Travel_business-building-GREEN'
+                                                Width: =200
+                                          - lbl_selected_business_problems_7:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                Font: =StandardFont
+                                                FontColor: =RGBA(79, 90, 94, 1)
+                                                Height: =50
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                Size: =22
+                                                Text: ="Submit New Problem"
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Weight: ='TextCanvas.Weight'.Bold
+                                                Width: =Parent.Width
+                                                Wrap: =false
+                                    - Button5:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          Font: =StandardFont
+                                          Height: '=Parent.Height '
+                                          HoverFill: =RGBA(0, 0, 0, 0.03)
+                                          OnSelect: =Set(DelayNoResultsTimer2, false); Set(DelayNoResultsTimer2, true); Set(EditProblemForm, true); Set(CurrentSelectedProblem, Blank()); Set(ShowProblemDetails, true); Set(NewSolution, false); Navigate(ProblemsSolutionDetailsScrn, ScreenTransition.None)
+                                          PressedFill: =RGBA(0, 0, 0, 0.04)
+                                          Text: =
+                                          Width: '=Parent.Width '
+                              - Container10_1:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Height: =Min(400, Parent.Height - 200)
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                  Children:
+                                    - Container6_3:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - Image5_4:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Height: =200
+                                                Image: ='ICN-Generic_Business_Travel_electric-symbol-GREEN'
+                                                Width: =200
+                                          - lbl_selected_business_problems_6:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                Font: =StandardFont
+                                                FontColor: =RGBA(79, 90, 94, 1)
+                                                Height: =50
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                Size: =22
+                                                Text: ="View Problems"
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Weight: ='TextCanvas.Weight'.Bold
+                                                Width: =Parent.Width
+                                                Wrap: =false
+                                    - Button5_1:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          Font: =StandardFont
+                                          Height: =Parent.Height
+                                          HoverFill: =RGBA(0, 0, 0, 0.03)
+                                          OnSelect: =Set(DelayNoResultsTimer2, false); Set(DelayNoResultsTimer2, true); Navigate(ProblemScrn, ScreenTransition.None)
+                                          PressedFill: =RGBA(0, 0, 0, 0.04)
+                                          Text: =
+                                          Width: =Parent.Width
+                              - Container10:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Height: =Min(400, Parent.Height - 200)
+                                    RadiusBottomLeft: =10
+                                    RadiusBottomRight: =10
+                                    RadiusTopLeft: =10
+                                    RadiusTopRight: =10
+                                  Children:
+                                    - Container6_2:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Parent.Width
+                                          X: =2
+                                        Children:
+                                          - Image5_2:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Height: =200
+                                                Image: ='Light-bulb'
+                                                Width: =200
+                                          - lbl_selected_business_problems_4:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                AlignInContainer: =AlignInContainer.Center
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                Font: =StandardFont
+                                                FontColor: =RGBA(79, 90, 94, 1)
+                                                Height: =50
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                Size: =22
+                                                Text: ="View Solutions"
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Weight: ='TextCanvas.Weight'.Bold
+                                                Width: =Parent.Width
+                                                Wrap: =false
+                                    - Button5_2:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          Font: =StandardFont
+                                          Height: =Parent.Height
+                                          HoverFill: =RGBA(0, 0, 0, 0.03)
+                                          OnSelect: =Set(DelayNoResultsTimer2, false); Set(DelayNoResultsTimer2, true); Navigate(SolutionScrn, ScreenTransition.None)
+                                          PressedFill: =RGBA(0, 0, 0, 0.04)
+                                          Text: =
+                                          Width: =Parent.Width
+      - LoadingAnimation_cmp_6:
+          Control: CanvasComponent
+          ComponentName: LoadingAnimation_cmp
+          Properties:
+            Height: =Parent.Height
+            Visible: =!IsStudioMode && DelayNoResultsTimer2 && timer_delay_no_results_search_2.Value < 1500
+            Width: '=App.Width '
